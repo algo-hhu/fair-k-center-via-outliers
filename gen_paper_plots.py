@@ -1,13 +1,23 @@
 #!/usr/bin/env python3
 
 import os
+from typing import TypedDict
 
 from cluster_cost_plot import cluster_cost_plot
 
 OUTPUT_DIR = "plots/paper"
 RESULT_DIR = "plots/paper"
 
-plots = [
+
+class PlotSpec(TypedDict):
+    title: str
+    data: str
+    plotfile: str
+    k: list[int]
+    no_legend: bool
+
+
+plots: list[PlotSpec] = [
     {
         "title": "Cluster cost on bank (protected gender)",
         "data": (

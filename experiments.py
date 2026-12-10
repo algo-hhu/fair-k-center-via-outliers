@@ -150,7 +150,9 @@ def run_experiment_fixed_cluster_size(
         ideal_ratios = round_color_ratios_to_minority_color(true_ratios)
 
         logger.info(
-            f"Subsample {n_subsamples_processed:05}/{len(instances)} [{filename.name}, k={n_clusters}]: True ratios: {true_ratios}, ideal ratios: {ideal_ratios}"
+            f"Subsample {n_subsamples_processed:05}/{len(instances)} "
+            f"[{filename.name}, k={n_clusters}]: True ratios: {true_ratios}, "
+            f"ideal ratios: {ideal_ratios}"
         )
 
         try:

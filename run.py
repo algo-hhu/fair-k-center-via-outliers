@@ -1,7 +1,6 @@
 import numpy as np
 
 import fair_kcenter as fk
-from fair_kcenter.util import JsonEncoder
 
 if __name__ == "__main__":
 

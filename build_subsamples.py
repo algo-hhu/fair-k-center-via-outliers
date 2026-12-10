@@ -1,11 +1,19 @@
 import os
+from collections.abc import Callable
+from typing import TypedDict
 
 import numpy as np
 import pandas as pd
 
 from subsampling import subsampling_uniform
 
-datasets = {
+
+class DatasetConfig(TypedDict):
+    file: str
+    subsample: int
+
+
+datasets: dict[str, DatasetConfig] = {
     "bank": {"file": "bank_processed", "subsample": 1000},
     "census": {"file": "census_processed", "subsample": 600},
     "diabetes": {"file": "diabetes_processed", "subsample": 1000},
@@ -15,15 +23,17 @@ datasets = {
     },
 }
 
-sampling_methods = {"uniform": subsampling_uniform}
+SamplingMethod = Callable[..., tuple[np.ndarray, np.ndarray]]
+
+sampling_methods: dict[str, SamplingMethod] = {"uniform": subsampling_uniform}
 
 INITIAL_SEED = 4711
 NORMALIZED_DATA = True
 
 
 def subsample_dataframe(
-    df: pd.DataFrame, num_samples: int, seed: int, sampling_method: callable
-) -> np.ndarray:
+    df: pd.DataFrame, num_samples: int, seed: int, sampling_method: SamplingMethod
+) -> list[np.ndarray]:
     samples = []
     for _ in range(num_samples):
         X, _ = sampling_method(
@@ -37,7 +47,7 @@ def subsample_dataframe(
 
 def subsample_dataset(
     ds_name: str, sampling_type: str, seed: int, normalized_data: bool
-):
+) -> int:
     sampling_method = sampling_methods.get(sampling_type)
     if not sampling_method:
         raise ValueError(f"Unknown sampling method: {sampling_type}")
@@ -54,7 +64,10 @@ def subsample_dataset(
         f"instances/{subdir}/{ds_name}/subsamples/{sampling_type}", exist_ok=True
     )
     for idx, X in enumerate(samples):
-        outfile_path = f"instances/{subdir}/{ds_name}/subsamples/{sampling_type}/{ds['file']}_{idx:05}.csv"
+        outfile_path = (
+            f"instances/{subdir}/{ds_name}/subsamples/{sampling_type}/"
+            f"{ds['file']}_{idx:05}.csv"
+        )
         header = ",".join(df.columns.tolist())
         np.savetxt(outfile_path, X, delimiter=",", header=header, comments="")
 
@@ -73,7 +86,7 @@ def cut_dataframe_into_subsamples(
     ]
 
 
-def cut_dataset_into_subsamples(ds_name: str, seed: int, normalized_data: bool):
+def cut_dataset_into_subsamples(ds_name: str, seed: int, normalized_data: bool) -> None:
     ds = datasets[ds_name]
     suffix = "-normalized" if normalized_data else ""
     df = pd.read_csv(f"instances/{ds['file']}{suffix}.csv")
@@ -89,7 +102,7 @@ def cut_dataset_into_subsamples(ds_name: str, seed: int, normalized_data: bool):
         )
 
 
-def main():
+def main() -> None:
     seed = INITIAL_SEED
     for ds_name in datasets.keys():
         for sampling_type in sampling_methods.keys():

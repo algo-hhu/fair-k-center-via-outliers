@@ -20,10 +20,11 @@ def generate_true_ratios_table(log_dir: str | Path = "logs/cluster_cost") -> str
         subset=["dataset", "subsample"]
     )
 
-    def parse_ratios(s):
-        return ast.literal_eval(s)
+    def parse_ratios(s: str) -> list[int]:
+        ratios: list[int] = ast.literal_eval(s)
+        return ratios
 
-    def instance_id(path):
+    def instance_id(path: str) -> int:
         m = re.search(r"_(\d+)\.csv$", path)
         return int(m.group(1)) if m else -1
 
@@ -33,11 +34,11 @@ def generate_true_ratios_table(log_dir: str | Path = "logs/cluster_cost") -> str
     df = df.sort_values(["dataset", "instance"])
 
     n_groups = df["ratios"].apply(len).max()
-    group_cols = " & ".join(f"G{i+1}" for i in range(n_groups))
+    group_cols = " & ".join(f"G{i + 1}" for i in range(n_groups))
     header = r"Inst. & " + group_cols + r" & Ratio & Ideal \\"
     col_spec = "l" + "r" * n_groups + "rr"
 
-    def build_table(dataset_df, dataset_name):
+    def build_table(dataset_df: pd.DataFrame, dataset_name: str) -> str:
         lines = [
             f"% {dataset_name}",
             f"\\twocolumn[{{\\textbf{{{dataset_name}}}\\\\[4pt]}}]",
@@ -70,7 +71,7 @@ def generate_true_ratios_table(log_dir: str | Path = "logs/cluster_cost") -> str
 
     tables = []
     for ds, group in df.groupby("dataset", sort=True):
-        tables.append(build_table(group, ds))
+        tables.append(build_table(group, str(ds)))
 
     return "\n\n".join(tables)
 

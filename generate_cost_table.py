@@ -13,6 +13,15 @@ def load_results(log_dir: str | Path = "logs/cluster_cost") -> pd.DataFrame:
     return pd.concat(frames, ignore_index=True)
 
 
+def fmt(a: float, b: float) -> tuple[str, str]:
+    sa, sb = f"{a:.3f}", f"{b:.3f}"
+    if a < b:
+        return f"\\textbf{{{sa}}}", sb
+    elif b < a:
+        return sa, f"\\textbf{{{sb}}}"
+    return sa, sb
+
+
 def generate_cost_table(log_dir: str | Path = "logs/cluster_cost") -> str:
     df = load_results(log_dir)
 
@@ -42,14 +51,6 @@ def generate_cost_table(log_dir: str | Path = "logs/cluster_cost") -> str:
         dataset = row["dataset"]
         if prev_dataset is not None and dataset != prev_dataset:
             lines.append(r"\midrule")
-
-        def fmt(a, b):
-            sa, sb = f"{a:.3f}", f"{b:.3f}"
-            if a < b:
-                return f"\\textbf{{{sa}}}", sb
-            elif b < a:
-                return sa, f"\\textbf{{{sb}}}"
-            return sa, sb
 
         cost_our, cost_ref = fmt(row["our_cost"], row["ref_cost"])
         fairlet_our, fairlet_ref = fmt(row["our_fairlet_cost"], row["ref_fairlet_cost"])

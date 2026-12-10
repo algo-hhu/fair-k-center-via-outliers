@@ -14,8 +14,8 @@ def balance_by_sampling(
         chosen = rng.choice(indices, size=min_count, replace=False)
         keep_indices.append(chosen)
 
-    keep_indices = np.sort(np.concatenate(keep_indices))
-    return X[keep_indices], y[keep_indices]
+    kept = np.sort(np.concatenate(keep_indices))
+    return X[kept], y[kept]
 
 
 # X = np.array([[0,1,2],[1,2,3],[2,3,4],[3,4,5],[4,5,6],[5,6,7],[6,7,8]])
@@ -36,13 +36,13 @@ def ratio_balance_by_sampling(
     t = int(np.min(counts / ratios))
 
     keep_indices = []
-    for label, ratio in zip(unique, ratios):
+    for label, ratio in zip(unique, ratios, strict=True):
         indices = np.where(y == label)[0]
         chosen = rng.choice(indices, size=int(t * ratio), replace=False)
         keep_indices.append(chosen)
 
-    keep_indices = np.sort(np.concatenate(keep_indices))
-    return X[keep_indices], y[keep_indices]
+    kept = np.sort(np.concatenate(keep_indices))
+    return X[kept], y[kept]
 
 
 # X = np.array([[0,1,2],[1,2,3],[2,3,4],[3,4,5],[4,5,6],[5,6,7],[6,7,8]])

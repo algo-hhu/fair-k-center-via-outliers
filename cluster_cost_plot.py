@@ -1,10 +1,11 @@
 import argparse
+from pathlib import Path
 
 import matplotlib.pyplot as plt
 import pandas as pd
 
 
-def parse_cli():
+def parse_cli() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Plot cluster cost results from a CSV file."
     )
@@ -36,8 +37,12 @@ def parse_cli():
 
 
 def cluster_cost_plot(
-    csvfile, output=None, ks=None, title="Cluster and fairlet costs", no_legend=False
-):
+    csvfile: str | Path,
+    output: str | Path | None = None,
+    ks: list[int] | None = None,
+    title: str = "Cluster and fairlet costs",
+    no_legend: bool = False,
+) -> None:
     df = pd.read_csv(
         csvfile,
         sep=";",
@@ -127,7 +132,7 @@ def cluster_cost_plot(
         plt.show()
 
 
-def main():
+def main() -> None:
     args = parse_cli()
     cluster_cost_plot(args.csvfile, args.output, args.ks, args.title, args.no_legend)
 
