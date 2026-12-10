@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
-from subsampling import subsampling_fair
 
+from subsampling import subsampling_fair
 
 X = np.arange(18).reshape(9, 2)
 # class 0: 6 points, class 1: 3 points  (2:1 imbalance)

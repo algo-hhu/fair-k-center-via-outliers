@@ -1,9 +1,12 @@
 import argparse
+
 import pandas as pd
 
 # --- Argument parsing ---
 parser = argparse.ArgumentParser(description="Process the ACS income dataset.")
-parser.add_argument("--normalize", action="store_true", help="Normalize numerical columns to [-1, 1]")
+parser.add_argument(
+    "--normalize", action="store_true", help="Normalize numerical columns to [-1, 1]"
+)
 args = parser.parse_args()
 
 # --- Load ---

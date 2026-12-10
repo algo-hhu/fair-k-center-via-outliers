@@ -5,6 +5,7 @@ import sys
 from os.path import join
 from pathlib import Path
 from typing import Any, Dict
+
 import pandas as pd
 
 import fair_kcenter as fk
@@ -38,11 +39,34 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
 
     parser.add_argument("--k", type=int, required=True, help="Number of clusters.")
-    parser.add_argument("--data-path", type=Path, required=True, help="Path to the input data. Should contain point coordinates and color of each point.")
-    parser.add_argument("--ratios-path", type=Path, default=None, help="Path to the color ratios (optional).")
-    parser.add_argument("--results-path", type=Path, default=None, help="Path where result should be stored (optional).")
-    parser.add_argument("--no-outlier", action="store_true", help="If passed, an algorithm for the non-outlier version is performed on the data. Only allowed for two colors and color ratio 1:1.")
-    parser.add_argument("--store-flets", action="store_true", help="If passed, the labeling of the fairlets is stored.")
+    parser.add_argument(
+        "--data-path",
+        type=Path,
+        required=True,
+        help="Path to the input data. Should contain point coordinates and color of each point.",
+    )
+    parser.add_argument(
+        "--ratios-path",
+        type=Path,
+        default=None,
+        help="Path to the color ratios (optional).",
+    )
+    parser.add_argument(
+        "--results-path",
+        type=Path,
+        default=None,
+        help="Path where result should be stored (optional).",
+    )
+    parser.add_argument(
+        "--no-outlier",
+        action="store_true",
+        help="If passed, an algorithm for the non-outlier version is performed on the data. Only allowed for two colors and color ratio 1:1.",
+    )
+    parser.add_argument(
+        "--store-flets",
+        action="store_true",
+        help="If passed, the labeling of the fairlets is stored.",
+    )
     parser.add_argument("--verbose", action="store_true")
 
     args = parser.parse_args()

@@ -42,6 +42,7 @@ def generate_cost_table(log_dir: str | Path = "logs/cluster_cost") -> str:
         dataset = row["dataset"]
         if prev_dataset is not None and dataset != prev_dataset:
             lines.append(r"\midrule")
+
         def fmt(a, b):
             sa, sb = f"{a:.3f}", f"{b:.3f}"
             if a < b:

@@ -69,7 +69,9 @@ class Fairkcenter:
             if auto_ratios:
                 logger.info("Set ratios atomatically")
                 min_size = np.min(col_sizes)
-                self._col_ratios = np.array([r // min_size for r in col_sizes], dtype=int)
+                self._col_ratios = np.array(
+                    [r // min_size for r in col_sizes], dtype=int
+                )
 
             else:
                 logger.info(

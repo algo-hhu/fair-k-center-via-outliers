@@ -225,7 +225,7 @@ void ClusteringProblem::read_input(std::istream& is, bool without_anchors) {
     }
 
     sort_by_colors();
-    
+
     if(without_anchors){
         all_pairwise_distances();
     }

@@ -19,8 +19,8 @@ std::vector<Point*> gonzales(iterator_t begin, iterator_t end, std::size_t k) {
         centers[0] = &(*begin);
         centers[0]->assign_cluster(0);
         return centers;
-    }   
-    
+    }
+
     std::vector<Point*> centers(k, nullptr);
     double max_dist = 0.0;
     int i=0;

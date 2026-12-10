@@ -16,7 +16,9 @@ def generate_true_ratios_table(log_dir: str | Path = "logs/cluster_cost") -> str
             continue
         frames.append(df[["dataset", "subsample", "true_ratios", "ideal_ratios"]])
 
-    df = pd.concat(frames, ignore_index=True).drop_duplicates(subset=["dataset", "subsample"])
+    df = pd.concat(frames, ignore_index=True).drop_duplicates(
+        subset=["dataset", "subsample"]
+    )
 
     def parse_ratios(s):
         return ast.literal_eval(s)
@@ -25,8 +27,8 @@ def generate_true_ratios_table(log_dir: str | Path = "logs/cluster_cost") -> str
         m = re.search(r"_(\d+)\.csv$", path)
         return int(m.group(1)) if m else -1
 
-    df["instance"]            = df["subsample"].apply(instance_id)
-    df["ratios"]              = df["true_ratios"].apply(parse_ratios)
+    df["instance"] = df["subsample"].apply(instance_id)
+    df["ratios"] = df["true_ratios"].apply(parse_ratios)
     df["ideal_ratios_parsed"] = df["ideal_ratios"].apply(parse_ratios)
     df = df.sort_values(["dataset", "instance"])
 
@@ -52,11 +54,15 @@ def generate_true_ratios_table(log_dir: str | Path = "logs/cluster_cost") -> str
         for _, row in dataset_df.iterrows():
             ratios = row["ratios"]
             min_r = min(ratios)
-            ratio_cells = " & ".join(f"\\textbf{{{r}}}" if r == min_r else str(r) for r in ratios)
+            ratio_cells = " & ".join(
+                f"\\textbf{{{r}}}" if r == min_r else str(r) for r in ratios
+            )
             q = max(ratios) / min(ratios)
             ratio_str = f"1:{q:.2f}" if ratios[0] <= ratios[1] else f"{q:.2f}:1"
             ideal_str = ":".join(str(r) for r in row["ideal_ratios_parsed"])
-            lines.append(f"{row['instance']:05d} & {ratio_cells} & {ratio_str} & {ideal_str} \\\\")
+            lines.append(
+                f"{row['instance']:05d} & {ratio_cells} & {ratio_str} & {ideal_str} \\\\"
+            )
         lines.append(r"\bottomrule")
         lines.append(r"\end{longtblr}}")
         lines.append(r"\onecolumn")
