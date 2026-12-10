@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "fair_kcenter"
-version = "0.1.0"
+version = "0.1.1"
 description = "fair-k-center-via-outliers"
 authors = [
     "Daniel Schmidt <dschmidt@hhu.de>",
