@@ -43,7 +43,10 @@ if __name__ == "__main__":
         "--data-path",
         type=Path,
         required=True,
-        help="Path to the input data. Should contain point coordinates and color of each point.",
+        help=(
+            "Path to the input data."
+            "Should contain point coordinates and color of each point."
+        ),
     )
     parser.add_argument(
         "--ratios-path",
@@ -60,7 +63,10 @@ if __name__ == "__main__":
     parser.add_argument(
         "--no-outlier",
         action="store_true",
-        help="If passed, an algorithm for the non-outlier version is performed on the data. Only allowed for two colors and color ratio 1:1.",
+        help=(
+            "If passed, an algorithm for the non-outlier version is performed on the data. "
+            "Only allowed for two colors and color ratio 1:1."
+        ),
     )
     parser.add_argument(
         "--store-flets",

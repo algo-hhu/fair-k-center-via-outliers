@@ -16,4 +16,7 @@ X.to_csv(
     "acs_income_" + year + "_" + horizon + "_" + survey + "_" + state + "_features.csv",
     index=False,
 )
-# y.to_csv("acs_income_" +year + "_" + horizon + "_" + survey + "_" + state + "_labels.csv", index=False)
+# y.to_csv(
+#    "acs_income_" +year + "_" + horizon + "_" + survey + "_" + state + "_labels.csv",
+#    index=False,
+#    )

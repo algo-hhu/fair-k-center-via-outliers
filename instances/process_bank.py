@@ -49,7 +49,8 @@ rows_before = len(df)
 df = df.dropna()
 rows_after = len(df)
 print(
-    f"Discarded {rows_before - rows_after} rows with non-numerical values ({rows_after} remaining)"
+    f"Discarded {rows_before - rows_after} rows "
+    f"with non-numerical values ({rows_after} remaining)"
 )
 
 # --- Normalize all numerical columns to [-1, 1] ---
